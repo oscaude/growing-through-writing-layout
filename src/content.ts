@@ -2,9 +2,14 @@ import { getCollection, getEntry, render, type CollectionEntry } from "astro:con
 
 export type Post = CollectionEntry<"posts">;
 
+/** Posts with a page, including unlisted posts. Drafts only get a page in development. */
+export function visiblePosts() {
+  return getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
+}
+
 /** Every listed post, newest first. */
 export async function listedPosts() {
-  const posts = await getCollection("posts", ({ data }) => !data.unlisted);
+  const posts = (await visiblePosts()).filter(({ data }) => !data.unlisted);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
