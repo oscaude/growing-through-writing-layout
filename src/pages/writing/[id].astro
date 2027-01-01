@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import { countTags } from "../../posts";
 import Page from "../../layouts/Page.astro";
 import Figure from "../../components/Figure.astro";
 import Meta from "../../components/Meta.astro";
@@ -8,12 +9,7 @@ import { listedPosts, site, slug, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
   const listed = await listedPosts();
-  const counts = new Map<string, number>();
-  for (const post of listed) {
-    for (const key of new Set(post.data.tags.map(slug))) {
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-  }
+  const counts = countTags(listed);
 
   return (await visiblePosts()).map((post) => {
     const at = listed.findIndex(({ id }) => id === post.id);
