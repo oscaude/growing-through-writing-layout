@@ -1,10 +1,11 @@
+// Ordering and tags. Nothing here touches astro:content, so the tests can load it with plain Node.
 import type { Post } from "./content";
 
 /** "Slow reading" becomes "slow-reading", for the address of a tag page. */
 export const slug = (tag: string) =>
   tag.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-");
 
-/** Drafts first, then published posts, newest first within each group. */
+/** Listed posts only: drafts first, then published posts, newest first within each group. */
 export function orderListedPosts(posts: Post[]) {
   return posts.filter(({ data }) => !data.unlisted).sort((a, b) => {
     if (a.data.draft !== b.data.draft) return a.data.draft ? -1 : 1;
@@ -12,13 +13,14 @@ export function orderListedPosts(posts: Post[]) {
   });
 }
 
-/** Count each listed post once per tag page. */
-export function countTags(listed: Post[]) {
-  const counts = new Map<string, number>();
+/** One entry for each tag page, by slug: the tag's name and the listed posts that use it, each once. */
+export function tagPages(listed: Post[]) {
+  const pages = new Map<string, { name: string; posts: Post[] }>();
   for (const post of listed) {
-    for (const key of new Set(post.data.tags.map(slug))) {
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+    for (const [key, name] of new Map(post.data.tags.map((tag) => [slug(tag), tag]))) {
+      const page = pages.get(key) ?? { name, posts: [] };
+      pages.set(key, { name, posts: [...page.posts, post] });
     }
   }
-  return counts;
+  return pages;
 }

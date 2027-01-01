@@ -1,21 +1,21 @@
 ---
 import { render } from "astro:content";
-import { countTags } from "../../posts";
+import { slug, tagPages } from "../../posts";
 import Page from "../../layouts/Page.astro";
 import Figure from "../../components/Figure.astro";
 import Meta from "../../components/Meta.astro";
 import Table from "../../components/Table.astro";
-import { listedPosts, site, slug, visiblePosts } from "../../content";
+import { listedPosts, site, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
   const listed = await listedPosts();
-  const counts = countTags(listed);
+  const pages = tagPages(listed);
 
   return (await visiblePosts()).map((post) => {
     const at = listed.findIndex(({ id }) => id === post.id);
     const tags = post.data.tags.map((name) => {
       const key = slug(name);
-      const count = counts.get(key) ?? 0;
+      const count = pages.get(key)?.posts.length ?? 0;
       return { name, count, href: count ? `/tags/${key}/` : "/#writing" };
     });
     return {

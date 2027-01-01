@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { countTags, orderListedPosts } from "../src/posts.ts";
+import { orderListedPosts, tagPages } from "../src/posts.ts";
+
+// How many posts each tag page lists.
+function countTags(listed) {
+  return new Map([...tagPages(listed)].map(([key, { posts }]) => [key, posts.length]));
+}
 
 function post(id, date, options = {}) {
   return { id, data: { date: new Date(date), draft: false, unlisted: false, tags: [], ...options } };

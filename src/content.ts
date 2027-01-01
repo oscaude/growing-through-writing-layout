@@ -1,7 +1,6 @@
 import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 
 import { orderListedPosts } from "./posts";
-export { slug } from "./posts";
 
 export type Post = CollectionEntry<"posts">;
 
@@ -10,6 +9,7 @@ export function visiblePosts() {
   return getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
 }
 
+/** Every listed post, drafts first, then newest first. */
 export async function listedPosts() {
   return orderListedPosts(await visiblePosts());
 }
