@@ -8,11 +8,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "guidance": "modern-web-guidance"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/mdx": "^8.2.1",
     "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "modern-web-guidance": "1.0.5"
   }
 }

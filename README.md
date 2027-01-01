@@ -66,6 +66,6 @@ Start either client in the repository root. Both use [AGENTS.md](AGENTS.md) for 
 
 The [Astro Docs MCP server](https://docs.astro.build/en/guides/build-with-ai/) is configured in `.mcp.json` for Claude Code and `.codex/config.toml` for Codex. Review the project trust prompt and approve `astro-docs` when prompted. Check the configuration with `claude mcp get astro-docs` or `codex mcp get astro-docs`. To verify connectivity, ask the client to search Astro Docs for content collections using that server. It needs HTTPS access to `mcp.docs.astro.build`.
 
-The cloud setup installs [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) for both clients. On another machine, run `npx modern-web-guidance@1.0.5 install --telemetry=false` and choose your clients and user scope. Restart the clients after installation. The project disables guidance telemetry in `.mwgrc`.
+Run `npm ci` from the repository root to install [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) as a development dependency. Codex discovers the skill under `.agents/skills/` and Claude Code under `.claude/skills/`. Both follow the examples in [AGENTS.md](AGENTS.md#modern-web-guidance) and use the same local package. The project disables guidance telemetry in `.mwgrc`.
 
 These tools are optional for building the site.
