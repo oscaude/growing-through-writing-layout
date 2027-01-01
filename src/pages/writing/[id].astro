@@ -8,21 +8,31 @@ import { listedPosts, site, slug, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
   const listed = await listedPosts();
+  const counts = new Map<string, number>();
+  for (const post of listed) {
+    for (const key of new Set(post.data.tags.map(slug))) {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+
   return (await visiblePosts()).map((post) => {
     const at = listed.findIndex(({ id }) => id === post.id);
+    const tags = post.data.tags.map((name) => {
+      const key = slug(name);
+      const count = counts.get(key) ?? 0;
+      return { name, count, href: count ? `/tags/${key}/` : "/#writing" };
+    });
     return {
       params: { id: post.id },
-      props: { post, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
+      props: { post, tags, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
     };
   });
 }
 
-const { post, previous, next } = Astro.props;
-const { title, description, tags, contents } = post.data;
+const { post, tags, previous, next } = Astro.props;
+const { title, description, contents } = post.data;
 const { author } = await site();
 const { Content, headings } = await render(post);
-// Unlisted posts have no tag pages of their own, so their tags go to the full list.
-const tagged = new Set((await listedPosts()).flatMap((p) => p.data.tags.map(slug)));
 ---
 
 <Page title={title} description={description}>
@@ -31,7 +41,9 @@ const tagged = new Set((await listedPosts()).flatMap((p) => p.data.tags.map(slug
   {
     tags.length > 0 && (
       <p class="tags">
-        Tags: {tags.map((tag, i) => <>{i > 0 && ", "}<a href={tagged.has(slug(tag)) ? `/tags/${slug(tag)}/` : "/#writing"}>{tag}</a></>)}
+        Tags: {tags.map(({ name, count, href }, i) => (
+          <>{i > 0 && ", "}<a href={href}>{name}</a>&nbsp;({count})</>
+        ))}
       </p>
     )
   }

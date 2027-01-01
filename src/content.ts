@@ -7,10 +7,13 @@ export function visiblePosts() {
   return getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
 }
 
-/** Every listed post, newest first. */
+/** Drafts first, then published posts, newest first within each group. */
 export async function listedPosts() {
   const posts = (await visiblePosts()).filter(({ data }) => !data.unlisted);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.sort((a, b) => {
+    if (a.data.draft !== b.data.draft) return a.data.draft ? -1 : 1;
+    return b.data.date.valueOf() - a.data.date.valueOf();
+  });
 }
 
 /** What site.yaml says. */
