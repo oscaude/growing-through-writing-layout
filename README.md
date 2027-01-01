@@ -1,0 +1,53 @@
+# Growing Through Writing: layout
+
+The templates and styles of the blog, built with [Astro](https://astro.build). None of the real writing is in here. The `sample/` folder holds made-up posts to work on, and `sample/posts/formatting.mdx` shows everything a post can contain.
+
+## Run it
+
+You need [Node](https://nodejs.org) 22.23.4 or newer.
+
+```sh
+npm install      # once
+npm run dev      # see the samples at http://localhost:4321, updating as you work
+npm run build    # make the finished site in dist/
+npm run preview  # look at the finished site
+```
+
+To use the real writing instead of the samples, say where it is:
+
+```sh
+CONTENT=../writing npm run dev
+CONTENT=../writing npm run build
+```
+
+`dist/` is plain HTML, CSS and pictures, so any web host can serve it. It has to sit at the top of a domain.
+
+Nothing is published from here. The writing repository fetches the `main` branch of this one each time it publishes.
+
+## What the two folders agree on
+
+The layout expects a writing folder to contain:
+
+- `site.yaml`, with `author`, `description` and, if wanted, `email`
+- `intro.md`, `about.md` and `bio.md`
+- `posts/`, with one `.md` or `.mdx` file for each post
+
+Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Table>` components, the `note`, `pair` and `large` classes, and the code options, tabs, admonitions and steps in `src/markdown.js`. Renaming or removing any of these breaks posts that already use them. Adding new ones is safe.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Menu, footer and blog name | `src/layouts/Page.astro` |
+| Home page | `src/pages/index.astro` |
+| Layout of a post | `src/pages/writing/[id].astro` |
+| Tag pages | `src/pages/tags/[tag].astro` |
+| Type, colour and spacing | `src/styles/global.css` |
+| Code colours and options, kinds of admonition, steps | `src/markdown.js` |
+| Folder diagrams | `src/tree.js` |
+| Reading speed, order of posts | `src/content.ts` |
+| What the top of a post can contain | `src/content.config.ts` |
+
+## Updating Astro
+
+`npx @astrojs/upgrade` updates Astro and its add-ons together. Read the upgrade guide it links to when the first number of the version changes.

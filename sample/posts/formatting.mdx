@@ -1,0 +1,354 @@
+---
+title: Everything a post can contain
+description: How tables, pictures, quotes, code and admonitions sit around the writing.
+date: 2027-01-01
+tags: [samples]
+contents: true
+unlisted: true
+---
+
+This is a sample post. It shows how the larger pieces sit around the writing, so the text between them is short.
+
+## Tables
+
+A table can be wider than the writing. Its words stop where the sidenotes stop, and its lines carry on to both edges of the window, like the rules at the top and bottom.<small class="note">Sidenotes share this space. Anything wide waits until the note beside it has finished.</small>
+
+<Table caption="Paper sizes for writing on">
+
+| Size | Millimetres | Inches | Compared with | What I would use it for |
+| --- | --- | --- | --- | --- |
+| A3 | 297&nbsp;×&nbsp;420&nbsp;mm | 11.7&nbsp;×&nbsp;16.5&nbsp;in | Two A4 sheets side by side | Mapping out a long piece |
+| A4 | 210&nbsp;×&nbsp;297&nbsp;mm | 8.3&nbsp;×&nbsp;11.7&nbsp;in | Two A5 sheets side by side | Printing drafts to mark up |
+| B5 | 176&nbsp;×&nbsp;250&nbsp;mm | 6.9&nbsp;×&nbsp;9.8&nbsp;in | Between A4 and A5 | A notebook that stays on the desk |
+| A5 | 148&nbsp;×&nbsp;210&nbsp;mm | 5.8&nbsp;×&nbsp;8.3&nbsp;in | Half an A4 sheet | A notebook that goes in a bag |
+| A6 | 105&nbsp;×&nbsp;148&nbsp;mm | 4.1&nbsp;×&nbsp;5.8&nbsp;in | Half an A5 sheet | A single thought, kept in a pocket |
+
+</Table>
+
+Some tables are wider than any window. This one scrolls sideways on its own, and the first column stays where it is so you can always tell which row you are reading.
+
+<Table caption="Two years of writing, month by month" source="These numbers are made up, to show the layout." wider>
+
+| Month | Jan 2025 | Feb 2025 | Mar 2025 | Apr 2025 | May 2025 | Jun 2025 | Jul 2025 | Aug 2025 | Sep 2025 | Oct 2025 | Nov 2025 | Dec 2025 | Jan 2026 | Feb 2026 | Mar 2026 | Apr 2026 | May 2026 | Jun 2026 | Jul 2026 | Aug 2026 | Sep 2026 | Oct 2026 | Nov 2026 | Dec 2026 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Words drafted | 2,100 | 2,600 | 1,800 | 3,300 | 3,900 | 2,700 | 1,200 | 900 | 4,100 | 4,600 | 5,050 | 3,200 | 5,200 | 4,100 | 6,350 | 3,900 | 7,200 | 4,800 | 2,600 | 1,900 | 6,800 | 7,450 | 8,100 | 5,300 | **99,150** |
+| Words kept | 700 | 950 | 600 | 1,250 | 1,500 | 1,000 | 350 | 300 | 1,700 | 1,800 | 2,150 | 1,200 | 1,850 | 1,400 | 2,600 | 1,500 | 3,100 | 1,750 | 900 | 650 | 2,900 | 3,050 | 3,600 | 2,200 | **39,000** |
+| Days I wrote | 9 | 11 | 8 | 13 | 15 | 10 | 5 | 4 | 16 | 17 | 19 | 12 | 19 | 15 | 22 | 14 | 23 | 17 | 10 | 8 | 21 | 24 | 25 | 18 | **355** |
+| Drafts started | 3 | 3 | 2 | 4 | 4 | 3 | 1 | 1 | 5 | 4 | 6 | 2 | 6 | 4 | 7 | 3 | 8 | 5 | 2 | 2 | 7 | 6 | 9 | 4 | **101** |
+| Posts finished | 1 | 1 | 0 | 1 | 2 | 1 | 0 | 0 | 2 | 2 | 2 | 1 | 2 | 1 | 3 | 1 | 3 | 2 | 1 | 0 | 3 | 3 | 4 | 2 | **38** |
+
+</Table>
+
+## Pictures
+
+By default a picture is as wide as the writing, with its caption underneath.
+
+<Figure caption="The width of the text. This suits most pictures.">
+
+![Dot drawing of an open notebook with lines of writing and a pen](./images/notebook.png)
+
+</Figure>
+
+A picture that deserves more room can run the full width of the window, with no margin on either side. The caption lines up with the writing.
+
+<Figure layout="full" caption="Full width, from one edge of the window to the other.">
+
+![Dot drawing of a dark sun with long rays above rolling hills](./images/hills.png)
+
+</Figure>
+
+Half width takes up half the page. The caption moves into the space beside it.
+
+<Figure layout="half" caption="Half width, with the caption alongside. On a phone the picture fills the column and the caption goes back underneath.">
+
+![Dot drawing of a full moon reflected on a dark sea](./images/sea.png)
+
+</Figure>
+
+Two halves make a pair, which is useful for a before and after.
+
+<div class="pair">
+<Figure caption="Before.">
+
+![Dot drawing of a seedling with two leaves](./images/seedling.png)
+
+</Figure>
+<Figure caption="After.">
+
+![Dot drawing of a tall plant with many leaves](./images/plant.png)
+
+</Figure>
+</div>
+
+More than two can go in a grid. Every picture is cropped to a square so the rows line up, and the group shares one caption.
+
+<Figure layout="grid" caption="A grid of six, three across. On a phone it goes to two across.">
+
+![Dot drawing of two mountains under a small sun](./images/mountain.png)
+![Dot drawing of a steaming cup on a saucer](./images/cup.png)
+![Dot drawing of a hanging lamp casting a wide beam](./images/lamp.png)
+![Dot drawing of seven birds over a low hill](./images/birds.png)
+![Dot drawing of a single large leaf](./images/bigleaf.png)
+![Dot drawing of steps rising to the right](./images/stairs.png)
+
+</Figure>
+
+## Text around a picture
+
+<Figure layout="offset" caption="The width of the text, offset by 75%.">
+
+![Dot drawing of a branching tree on a low hill](./images/tree.png)
+
+</Figure>
+
+This picture is as wide as the writing but pushed across by three quarters. Only its left edge reaches into the column, and the text runs down beside it.
+
+The lines get shorter here, so they are quicker to read but break more often. That is fine for a few paragraphs. For a whole page it would start to feel cramped, which is why most pictures sit between paragraphs instead.
+
+It works best when the words are about the thing in the picture. You can look across at the tree while you read about the tree, and nothing has to say “see above” or “see below”.
+
+Once the text passes the bottom of the picture, the lines go back to their full length. You don’t have to do anything to make that happen. Put the picture just before the paragraph it belongs to, and write as much or as little as you like.
+
+## Quotes
+
+An ordinary quote is the same size as the writing, with a line of small square dots down its side and its source underneath.
+
+> I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.
+>
+> <footer>Henry David Thoreau, <cite>Walden</cite>, 1854</footer>
+
+When a line is the point of the post, it can be set larger, with quote marks instead of the line.
+
+<blockquote class="large">
+
+So long as you write what you wish to write, that is all that matters; and whether it matters for ages or only for hours, nobody can say.
+
+<footer>Virginia Woolf, <cite>A Room of One’s Own</cite>, 1929</footer>
+
+</blockquote>
+
+## Code
+
+A word or two of code, such as `dist/` or `npm run build`, sits inside the sentence. Anything longer gets a block of its own, in the colours browsers use when you view the source of a page.
+
+```js
+// How long a post takes to read
+const words = text.split(/\s+/).length;
+const minutes = Math.round(words / 230);
+```
+
+A title says which file the code belongs in, or what it does.
+
+```css title="src/styles/global.css"
+/* Everything you read sits in one column. */
+main > * {
+  max-width: 30em;
+}
+```
+
+Marked lines point at the part that matters.
+
+```js title="Newest posts first" {3}
+const posts = await getCollection("posts");
+
+posts.sort((a, b) => b.data.date - a.data.date);
+
+export default posts;
+```
+
+Line numbers help when the writing refers to them. Here, line 4 is the one that stops the count going below one.<small class="note">Numbers are left out when someone copies the code.</small>
+
+```js numbers
+function readingTime(text) {
+  const words = text.trim().split(/\s+/).length;
+  const minutes = Math.round(words / 230);
+  return Math.max(1, minutes);
+}
+```
+
+To explain single lines, number just those and put a list underneath.
+
+```js title="Reading time"
+function readingTime(text) {
+  const words = text.trim().split(/\s+/).length; // [1]
+  const minutes = Math.round(words / 230); // [2]
+  return Math.max(1, minutes); // [3]
+}
+```
+
+1. Splitting on spaces is a rough count, and close enough here.
+2. Most people read between 200 and 250 words a minute.
+3. Without this, a very short post would say “0 min read”.
+
+The numbers can also come straight after the code. A line can have more than one, and lines can share one.
+
+```js title="Newest posts first" inline
+const posts = await getCollection("posts"); // [1]
+const listed = posts.filter((p) => !p.data.unlisted); // [2]
+
+listed.sort((a, b) => b.data.date - a.data.date); // [2] [3]
+```
+
+1. Reads every file in the posts folder.
+2. Samples and drafts stay out of the list.
+3. Later dates come first.
+
+A line that is too long scrolls sideways, and the page stays still.
+
+```sh
+rsync --archive --compress --delete --exclude ".DS_Store" --human-readable dist/ you@example.com:/var/www/growing-through-writing/
+```
+
+It can wrap instead, which suits text more than code.
+
+```text wrap
+Write the first draft without going back to fix anything. Leave it overnight, then cut whatever you were only saying to sound clever.
+```
+
+Code with long lines can also be wider than the writing, out to where the sidenotes stop.
+
+```html title="A picture with a caption" wide
+<figure class="half">
+  <img src="/harbour.webp" width="1320" height="990" alt="Boats tied up in fog">
+  <figcaption>The harbour at six in the morning.</figcaption>
+</figure>
+```
+
+To make a piece of code more prominent, run its background to the right edge of the window, however short the lines are.
+
+```js title="src/content.ts" full {2}
+export function newestFirst(posts) {
+  return posts.sort((a, b) => b.data.date - a.data.date);
+}
+```
+
+Several files can share one block, with a tab for each.
+
+:::tabs
+```html title="index.html"
+<button class="ref">[1]</button>
+<small class="note">A sidenote.</small>
+```
+
+```css title="style.css"
+.note {
+  display: none;
+}
+.ref[aria-expanded="true"] + .note {
+  display: block;
+}
+```
+
+```js title="notes.js"
+const ref = document.querySelector(".ref");
+
+ref.onclick = () => {
+  const open = ref.getAttribute("aria-expanded") === "true"; // [1]
+  ref.setAttribute("aria-expanded", !open);
+};
+```
+
+1. The button remembers whether its note is open.
+:::
+
+A change shows what was taken out and what went in.
+
+```diff title="package.json"
+-  "astro": "^6.4.0"
++  "astro": "^7.5.8"
+```
+
+A folder structure is drawn from an indented list of names.
+
+```tree title="The writing folder" {5}
+writing/
+  site.yaml        # name and email
+  about.md
+  posts/
+    hello.md       # one file for each post
+    slow-reading.md
+    images/
+      harbour.jpg
+  README.md
+```
+
+## Admonitions
+
+An admonition lifts something out of the writing. There are three kinds.
+
+:::note
+Something useful to know that isn’t part of the argument. If it is only a line or two, a sidenote is quieter.
+:::
+
+:::tip
+A shortcut, or a better way to do the thing above.
+:::
+
+:::warning
+Something that can go wrong, or can’t be undone.
+:::
+
+Each can have a title of its own, and hold more than one paragraph, a list or some code.
+
+:::warning[Keep a copy first]
+This deletes every draft in the folder:
+
+```sh
+rm drafts/*.md
+```
+
+- There is no bin to get them back from.
+- It doesn’t ask whether you are sure.
+:::
+
+After any of these, the writing picks up again in the same column, at the same size.
+
+## Steps
+
+An ordinary numbered list suits short items.
+
+1. Pick a subject.
+2. Write a rough draft.
+3. Cut it by a third.
+
+A how-to guide needs more room. Each step can have a title, and then text, code or anything else a post can hold.
+
+::::steps
+1. **Make a file for the post**
+
+   Put it in the `posts` folder. The name of the file becomes the address of the page, so keep it short.
+
+   ```sh
+   touch posts/slow-reading.md
+   ```
+
+2. **Fill in the details at the top**
+
+   Every post needs a title, a description and a date.
+
+   ```md title="posts/slow-reading.md" {2-4}
+   ---
+   title: Slow reading
+   description: What changes when you stop skimming.
+   date: 2027-01-09
+   ---
+
+   The first paragraph goes here.
+   ```
+
+   :::tip
+   Put quotation marks around a title that has a colon in it.
+   :::
+
+3. **Look at it in a browser**
+
+   Start the site from the layout folder, then open the address it prints.
+
+   ```sh
+   CONTENT=../writing npm run dev
+   ```
+
+4. **Read it aloud, then publish**
+
+   Your ear catches what your eye skips.
+::::

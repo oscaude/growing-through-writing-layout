@@ -1,0 +1,22 @@
+---
+// A captioned table that runs edge to edge. Put an ordinary Markdown table inside it.
+// Add `wider` when it has more columns than fit, so that it scrolls sideways.
+interface Props {
+  caption: string;
+  source?: string;
+  wider?: boolean;
+}
+
+const { caption, source, wider } = Astro.props;
+// Markdown can't mark the first cell of a row as its heading, so that happens here.
+const table = (await Astro.slots.render("default"))
+  .replace(/<th(?=[\s>])/g, '<th scope="col"')
+  .replace(/(<tr>\s*)<td([^>]*)>(.*?)<\/td>/gs, '$1<th scope="row"$2>$3</th>')
+  .replace("<table>", wider ? '<table class="wider">' : "<table>");
+---
+
+<figure class="table full">
+  <figcaption>{caption}</figcaption>
+  <div class="scroll" role="region" aria-label={caption} tabindex="0" set:html={table} />
+  {source && <p class="source">{source}</p>}
+</figure>

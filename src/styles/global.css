@@ -1,0 +1,265 @@
+/* Growing Through Writing
+   Black text, blue links, white page: the browser's own defaults,
+   with the type, size, spacing and line length tuned for long reading. */
+
+@font-face { font-family: Doto; font-weight: 100 900; font-display: swap; src: url(../assets/fonts/doto.woff2) format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/stix-two-text.woff2) format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400 700; font-style: italic; font-display: swap; src: url(../assets/fonts/stix-two-text-italic.woff2) format("woff2"); }
+
+body { margin: 0; background: #fff; color: #111; }
+.page { --edge: 1.25rem; font: 1.1875rem/1.6 "STIX Two Text", "Times New Roman", Times, serif; padding: 1.1em 0 4em; overflow-wrap: break-word; }
+
+/* Everything starts at the left edge; only the rules run the full width of the window. */
+.page > :not(hr) { margin-left: 1.25rem; margin-right: 1.25rem; }
+
+/* Links keep the classic colours and always keep their underline. */
+a { color: #0000ee; text-underline-offset: .14em; }
+a:visited { color: #551a8b; }
+a:hover { text-decoration-thickness: 2px; }
+a:active { color: #c00; }
+:focus-visible { outline: 3px solid #0000ee; outline-offset: 3px; }
+.skip { position: absolute; left: -999em; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; }
+
+/* Everything you read sits in one column of about 65 characters. */
+main > * { max-width: 30em; box-sizing: border-box; }
+p, ul, ol, blockquote { margin: 0 0 1.1em; }
+ul, ol { padding-left: 1.5em; }
+li { margin-bottom: .35em; }
+main > blockquote { position: relative; margin: 1.5em 0; padding-left: 1.5em; }
+main > blockquote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; height: round(down, 100%, 5px); background: conic-gradient(at 4px 4px, transparent 75%, #ccc 0) 0 0 / 5px 5px; print-color-adjust: exact; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 1.75em; margin: 0 0 .3em; }
+h2 { font-size: 1.35em; margin: 1.8em 0 .6em; }
+h3 { font-size: 1em; margin: 0; line-height: 1.4; }
+hr { border: 0; border-top: 1px solid #767676; margin: 1.5em 0; }
+
+/* Logo on the left, menu bottom right. The menu stacks where there is no room for a row. */
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+header > :first-child, .home header > :first-child { flex: none; margin: 0; text-decoration: none; }
+header .logo { text-wrap: nowrap; }
+/* Logo: live text in Doto, with the mark drawn on the same dot grid.
+   Doto puts one dot every tenth of an em. The mark is sized in em, so changing
+   font-size scales both. The two weights (100 to 900) set the dot size of each. */
+.logo { --name-weight: 900; --mark-weight: 700; display: flex; gap: .7em; width: max-content; margin: -.25em 0 -.1em; color: #111; font: var(--name-weight) min(3.125rem, (100vw - 8rem) / 11.1)/1.2 Doto, monospace; letter-spacing: 0; }
+.name { width: 4.2em; text-transform: uppercase; }
+.name span { display: block; }
+.name .tld { text-transform: none; }
+.mark { flex: none; width: 6.2em; height: 4.8em; fill: none; stroke: currentColor; stroke-linecap: square; stroke-width: calc((var(--mark-weight) * .00075 + .225) * 1px); }
+.small { font-size: min(1.5rem, (100vw - 8rem) / 11.1); }
+header nav { flex: none; margin: -.5em 0; }
+header nav ul { list-style: none; margin: 0; padding: 0; text-align: right; }
+header nav li { margin: 0; }
+header nav a { display: inline-block; padding: .2em 0; }
+.byline, .tags { margin: 0; }
+.nowrap { white-space: nowrap; }
+.tags { margin-bottom: 2em; }
+
+/* Optional contents list, for longer posts. */
+.toc { margin-bottom: 2.2em; }
+.toc h2 { font-size: 1em; margin: 0 0 .3em; }
+.toc ol { margin: 0; }
+.toc li { margin: 0; }
+.toc a { display: inline-block; padding: .1em 0; }
+h2[id] { scroll-margin-top: 1em; }
+
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { margin: 0 0 1.5em; }
+.posts p { margin: 0; }
+.posts .meta { font-size: .85em; }
+.onward { margin-top: 3em; }
+
+/* Sidenotes. On a phone, tapping [1] opens the note right there in the text. */
+.noted { white-space: nowrap; }
+.ref { position: relative; font: inherit; font-size: .75em; line-height: 1; vertical-align: .35em; margin: 0 0 0 .1em; padding: 0; border: 0; background: none; color: #0000ee; cursor: pointer; }
+.ref::after { content: ""; position: absolute; inset: -.9em -.5em; }
+.note { display: block; white-space: normal; font-size: .85em; line-height: 1.5; font-weight: 400; font-style: normal; margin: .7em 0 .9em; padding-left: 1.75em; }
+.num { float: left; margin-left: -1.75em; }
+.ref + .note { display: none; }
+.ref[aria-expanded="true"] + .note { display: block; }
+
+/* Figures. Everything here sits in the text column unless it has one of the classes below. */
+figure { margin: 1.8em 0 2em; clear: right; }
+main + hr { clear: both; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: .85em; line-height: 1.45; margin-top: .7em; max-width: 34em; }
+.full { max-width: none; margin-left: calc(-1 * var(--edge)); margin-right: calc(-1 * var(--edge)); }
+.full > figcaption { margin-left: var(--edge); margin-right: var(--edge); }
+.half, .pair { max-width: none; }
+.pair { margin: 1.8em 0 2em; clear: right; }
+.pair figure { margin: 0; }
+.pair figure + figure { margin-top: 1.5em; }
+.grid { max-width: none; }
+.grid > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.grid img { aspect-ratio: 1; object-fit: cover; }
+.offset { margin-left: 25%; margin-right: calc(-1 * var(--edge)); max-width: none; }
+.offset figcaption { margin-right: var(--edge); }
+
+/* Tables run edge to edge like the rules. If one is wider than the window it
+   scrolls sideways and the first column stays put. */
+.table > figcaption { margin-top: 0; margin-bottom: .7em; font-size: 1em; font-weight: 700; }
+.table > .source { font-weight: 400; font-size: .85em; margin: .7em var(--edge) 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 46rem; font-size: .9em; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.wider { width: max-content; min-width: 100%; }
+.wider th:first-child { border-right: 1px solid #bbb; }
+.wider td, .wider thead th { padding-left: .8em; padding-right: .8em; }
+.wider th:first-child { padding-left: var(--edge); }
+.wider td:last-child, .wider th:last-child { padding-right: var(--edge); }
+th, td { text-align: left; vertical-align: top; padding: .6em 1.5em .6em 0; border-bottom: 1px solid #bbb; }
+thead th { vertical-align: bottom; border-bottom: 1px solid #111; }
+tbody tr:last-child > * { border-bottom-color: #111; }
+th:first-child { position: sticky; left: 0; background: #fff; padding-left: var(--edge); }
+th:last-child, td:last-child { padding-right: var(--edge); }
+/* The words stop where the sidenotes stop. Padding fills the rest of the last column, so the lines still reach the edge. */
+.scroll { container-type: inline-size; }
+table:not(.wider) :is(th, td):last-child { padding-right: max(var(--edge), 100cqw - var(--edge) - 49.7em); }
+.r { text-align: right; white-space: nowrap; }
+
+/* Plain Markdown pictures and tables, without a caption, stay inside the text column. */
+main > p img { display: block; max-width: 100%; height: auto; }
+main > table { display: block; min-width: 0; overflow-x: auto; }
+main > table :is(th, td):first-child { padding-left: 0; }
+
+/* Code. The colours are in src/markdown.js. */
+code { font: .85em/1 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+:not(pre) > code { background: #f4f4f4; padding: .1em .2em; }
+.code { margin: 1.4em 0 1.5em; clear: none; }
+/* A title is a tab on the block: the same grey, touching it, with its words in line with the code. */
+.code > figcaption { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; padding: .45em 1.177em 0; background: #f4f4f4; font-weight: 700; }
+pre { margin: 0; padding: .8em 0; }
+pre code { display: block; width: max-content; min-width: 100%; font-size: .8em; line-height: 1.6; }
+/* The space at the sides belongs to each line, so a marked line is yellow from edge to edge. */
+pre .line { display: inline-block; box-sizing: border-box; min-width: 100%; padding: 0 1.25em; }
+pre .marked { background: #ffff99; }
+.numbers code { counter-reset: line; }
+.numbers .line::before { counter-increment: line; content: counter(line); display: inline-block; width: 1.5em; margin-right: 1.25em; text-align: right; color: #666; }
+/* Several files as the tabs of one block. The open tab looks like a title, and the others are a darker grey. */
+.tabs { margin: 1.4em 0 1.5em; }
+.tabs .code { margin: 0; }
+.panel + .panel { margin-top: 1em; }
+.ready > .panel { margin: 0; }
+.ready figcaption { display: none; }
+.panel > :last-child { margin-bottom: 0; }
+.tablist { display: flex; gap: 3px; overflow-x: auto; }
+[role="tab"] { flex: none; border: 0; padding: .45em 1.177em 0; background: #e2e2e2; color: #444; font-family: inherit; font-size: .85em; font-weight: 700; line-height: 1.45; cursor: pointer; }
+[role="tab"]:hover { color: #111; text-decoration: underline; text-underline-offset: .14em; }
+[role="tab"]:focus-visible { outline-offset: -3px; }
+[role="tab"][aria-selected="true"] { background: #f4f4f4; color: #111; text-decoration: none; }
+/* Folders and files. The lines are drawn here so that they join up. Copied code gets the usual characters instead. */
+.branch { --line: linear-gradient(#999, #999) no-repeat; display: inline-block; width: 4ch; height: 1.6em; vertical-align: top; color: transparent; print-color-adjust: exact; }
+.pipe { background: var(--line) .5ch 0 / 1px 100%; }
+.tee { background: var(--line) .5ch 0 / 1px 100%, var(--line) .5ch 50% / 2.7ch 1px; }
+.elbow { background: var(--line) .5ch 0 / 1px 50%, var(--line) .5ch 50% / 2.7ch 1px; }
+.folder { font-weight: 700; }
+.comment { color: #236e25; }
+/* Annotated lines have a number at the right edge, which stays put when the code scrolls. The list that follows repeats the numbers. */
+.annotation { user-select: none; --side: 1.25em; float: right; position: sticky; right: 0; height: 1.6em; margin-right: calc(-1 * var(--side)); padding: 0 var(--side) 0 .6em; background: #f4f4f4; display: flex; align-items: center; gap: .3em; }
+.marked .annotation { background: #ffff99; }
+.annotation span::before { content: attr(data-number); font-size: .85em; }
+/* With "inline", the number comes straight after the code. */
+.code.inline .annotation { display: inline; float: none; position: static; margin: 0; padding: 0; background: none; white-space: nowrap; }
+.code.inline .annotation span { display: inline-flex; align-items: center; height: 1.6em; margin-left: .3em; vertical-align: top; }
+.code.inline .annotation span:first-child { margin-left: .7em; }
+.annotated + ol { counter-reset: annotation; list-style: none; padding: 0 0 0 1em; margin-top: -.6em; }
+.tabs .annotated + ol { margin-top: .9em; }
+.annotated + ol > li { position: relative; counter-increment: annotation; padding-left: 1.8em; }
+/* Each circle is centred on the lowercase letters and capitals of its first line. */
+.annotated + ol > li::before { content: counter(annotation); position: absolute; left: 0; top: .4em; font-size: .68em; }
+.annotation span::before, .annotated + ol > li::before { display: grid; place-items: center; box-sizing: border-box; width: 1.45em; height: 1.45em; padding-top: .14em; border-radius: 50%; background: #111; color: #fff; font-family: Arial, Helvetica, sans-serif; font-weight: 700; line-height: 1; print-color-adjust: exact; }
+.wrap code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+main > .wide { max-width: 49.7em; clear: right; }
+.steps > li > .wide { max-width: calc(49.7em - var(--indent)); clear: right; }
+/* Full starts where every other block does, and its background runs on to the right edge of the window. */
+main > :is(.code, .tabs).full, .steps > li > .full { margin-left: 0; margin-right: calc(-1 * var(--edge)); clear: right; }
+
+/* Steps for a how-to guide. Each has a large number in a column of its own, and everything else in the step lines up beside it. */
+.steps { --indent: 2em; max-width: none; list-style: none; margin: 1.5em 0 2em; padding: 0; }
+.steps > li { position: relative; margin: 0 0 2em; padding-left: var(--indent); }
+.steps > li::before { content: counter(list-item); position: absolute; left: 0; top: 0; font-size: 1.35em; font-weight: 700; line-height: 1.185; }
+.steps > li > * { box-sizing: border-box; }
+.steps > li > :not(.wide, .full) { max-width: calc(30em - var(--indent)); }
+.steps > li > :last-child { margin-bottom: 0; }
+.steps > li > .title { margin-bottom: .2em; }
+
+/* Admonitions. The title is a tab, like the ones on code. Each kind has its own tint. */
+.admonition { --tint: #eef0fb; margin: 1.5em 0; padding: 0 1em .8em; background: var(--tint); print-color-adjust: exact; }
+.admonition-tip { --tint: #e8f4e8; }
+.admonition-warning { --tint: #fdeaea; }
+.admonition > :last-child { margin-bottom: 0; }
+.admonition .label { margin: 0 -1em .8em; background: #fff; }
+.admonition .label span { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; padding: .45em 1.177em 0; background: var(--tint); font-size: .85em; line-height: 1.45; font-weight: 700; }
+
+/* Quotes */
+blockquote p:last-of-type { margin-bottom: 0; }
+blockquote footer { font-size: .85em; margin-top: .5em; }
+main > .large { font-size: 1.5em; line-height: 1.35; margin: 1.3em 0; max-width: 27em; padding-left: 1.5em; clear: right; text-wrap: pretty; }
+.large footer { font-size: .567em; }
+/* Large quotes swap the line for a pair of quote marks. --dot is the size of one square. */
+main > .large::before { --dot: 6px; top: .28em; bottom: auto; width: calc(var(--dot) * 4.86); height: calc(var(--dot) * 3.86); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4.86 3.86' fill='%23111'%3E%3Cpath d='M1 0h.86v.86h-.86zM0 1h.86v.86h-.86zM0 2h.86v.86h-.86zM1 2h.86v.86h-.86zM0 3h.86v.86h-.86zM1 3h.86v.86h-.86zM4 0h.86v.86h-.86zM3 1h.86v.86h-.86zM3 2h.86v.86h-.86zM4 2h.86v.86h-.86zM3 3h.86v.86h-.86zM4 3h.86v.86h-.86z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+@media (min-width: 50em) {
+  main > .large { padding-left: 1.85em; }
+  main > .large::before { --dot: 8px; }
+  .half, .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; }
+  .half { align-items: end; }
+  .half figcaption { margin: 0; max-width: 24em; }
+  .pair figure + figure { margin-top: 0; }
+  .grid > div { grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 1rem; }
+  /* Three quarters of the picture hangs outside the column and the text runs down its left side. */
+  .offset { float: right; width: min(30em, 100% - 22.5em); margin: .45em max(0px, 100% - 52.5em) 1.2em 1.5em; }
+  .offset figcaption { margin-right: 0; }
+  header nav li { display: inline; }
+  header nav li + li::before { content: " · "; }
+}
+
+/* With room to spare, notes sit in the margin beside the line they belong to. */
+@media (min-width: 64em) {
+  .page { --edge: 2.5rem; font-size: 1.3125rem; padding-top: 1.5em; }
+  .page > :not(hr) { margin-left: 2.5rem; margin-right: 2.5rem; }
+  h1 { font-size: 2em; }
+  .note, .ref + .note { display: block; float: right; clear: right; width: 15.3em; margin: .2em -18.4em 1.2em 0; padding-left: 0; font-size: .8em; line-height: 1.45; }
+  .admonition .note { margin-right: calc(-18.4em - 1.25em); }
+  .num { float: none; margin: 0 .3em 0 0; }
+  .ref:hover + .note, .ref:focus + .note { background: #ffff99; box-shadow: 0 0 0 .3em #ffff99; }
+}
+/* Footer. The pot stands across the line, so the cactus hangs from the top of the footer.
+   --h is its height and .87 of it sits above the line. */
+.site { --h: 160px; position: relative; display: grid; gap: 1.6em 2.8em; font-size: .9em; line-height: 1.5; }
+main + hr { clear: both; margin-top: calc(140px + 1.5em); }
+.visitors { position: absolute; right: -1.25rem; top: calc(var(--h) * -.87 - 1.667em); pointer-events: none; }
+/* The filter fades to 70% by mixing in white. Opacity would let the footer line show through the pot. */
+.visitors img { display: block; width: auto; filter: contrast(.54) brightness(1.3); }
+.cactus { height: var(--h); }
+.bee { position: absolute; right: 92%; top: 24%; height: calc(var(--h) * .13); }
+.site h2 { font-size: 1.2em; margin: 0 0 .7em; }
+.site p { margin: 0 0 .8em; }
+.copyright { margin-top: .6em; }
+@media (min-width: 50em) {
+  .site { grid-template-columns: minmax(0, 23em) 12em; }
+  .copyright { grid-column: 1 / -1; }
+  /* There is room for the cactus to rise beside the writing, unless the post ends with something wide. */
+  main:not(:has(> :is(figure, .pair):nth-last-child(-n+2))) + hr { margin-top: 1.5em; }
+}
+/* Margin notes need that space until the window is wider still. */
+@media (min-width: 64em) and (max-width: 79.99em) {
+  main:has(> :nth-last-child(-n+2) .note) + hr { margin-top: calc(140px + 1.5em); }
+}
+@media (min-width: 64em) {
+  .visitors { right: -2.5rem; }
+}
+@media (min-width: 80em) {
+  .site { --h: 250px; font-size: .85em; padding: .8em 0 0; }
+    .visitors { top: calc(var(--h) * -.87 - 1.765em); }
+  main:has(> :is(figure, .pair):nth-last-child(-n+2)) + hr { margin-top: calc(218px + 1.5em); }
+}
+/* end footer */
+@media print {
+  .ref + .note { display: block; }
+  pre code { width: auto; white-space: pre-wrap; }
+  .tablist { display: none; }
+  .panel[hidden] { display: block; }
+  .ready figcaption { display: block; }
+  .ready > .panel + .panel { margin-top: 1em; }
+  header nav, .onward, .skip { display: none; }
+}

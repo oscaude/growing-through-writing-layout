@@ -1,0 +1,23 @@
+---
+import Page from "../../layouts/Page.astro";
+import PostList from "../../components/PostList.astro";
+import { listedPosts, slug } from "../../content";
+
+// One page for each tag that any post uses.
+export async function getStaticPaths() {
+  const posts = await listedPosts();
+  const tags = new Map(posts.flatMap((post) => post.data.tags.map((tag) => [slug(tag), tag])));
+  return [...tags].map(([tag, name]) => ({
+    params: { tag },
+    props: { name, posts: posts.filter((post) => post.data.tags.some((t) => slug(t) === tag)) },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<Page title={`Tagged “${name}”`} description={`Posts tagged “${name}”.`}>
+  <h1>Tagged “{name}”</h1>
+  <p class="tags"><a href="/#writing">All writing</a></p>
+  <PostList posts={posts} />
+</Page>

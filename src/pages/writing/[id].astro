@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import Figure from "../../components/Figure.astro";
+import Meta from "../../components/Meta.astro";
+import Table from "../../components/Table.astro";
+import { listedPosts, site, slug } from "../../content";
+
+export async function getStaticPaths() {
+  const listed = await listedPosts();
+  return (await getCollection("posts")).map((post) => {
+    const at = listed.findIndex(({ id }) => id === post.id);
+    return {
+      params: { id: post.id },
+      props: { post, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
+    };
+  });
+}
+
+const { post, previous, next } = Astro.props;
+const { title, description, tags, contents } = post.data;
+const { author } = await site();
+const { Content, headings } = await render(post);
+// Unlisted posts have no tag pages of their own, so their tags go to the full list.
+const tagged = new Set((await listedPosts()).flatMap((p) => p.data.tags.map(slug)));
+---
+
+<Page title={title} description={description}>
+  <h1>{title}</h1>
+  <p class="byline">By {author} · <Meta post={post} /></p>
+  {
+    tags.length > 0 && (
+      <p class="tags">
+        Tags: {tags.map((tag, i) => <>{i > 0 && ", "}<a href={tagged.has(slug(tag)) ? `/tags/${slug(tag)}/` : "/#writing"}>{tag}</a></>)}
+      </p>
+    )
+  }
+  {
+    contents && (
+      <nav class="toc" aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ol>
+          {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+    )
+  }
+
+  <Content components={{ Figure, Table }} />
+
+  {
+    (previous || next) && (
+      <nav class="onward" aria-label="More posts">
+        {previous && <p><b>Previous</b><br /><a href={`/writing/${previous.id}/`}>{previous.data.title}</a></p>}
+        {next && <p><b>Next</b><br /><a href={`/writing/${next.id}/`}>{next.data.title}</a></p>}
+      </nav>
+    )
+  }
+</Page>
+
+<script>
+  import "../../scripts/notes.js";
+  import "../../scripts/tabs.js";
+</script>

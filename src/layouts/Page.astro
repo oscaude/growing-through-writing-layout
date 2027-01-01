@@ -1,0 +1,72 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import bee from "../assets/bee.webp";
+import cactus from "../assets/cactus.webp";
+import { site, text } from "../content";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const name = "Growing Through Writing";
+const { description: about, email } = await site();
+const Bio = await text("bio");
+const { title, description = about } = Astro.props;
+const home = Astro.url.pathname === "/";
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${name}` : name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class:list={["page", { home }]}>
+      <a class="skip" href="#main">Skip to content</a>
+      <header>
+        {
+          home ? (
+            <h1><span class="logo"><Logo /></span></h1>
+          ) : (
+            <a href="/" aria-label="Growing Through Writing .online, home"><span class="logo small"><Logo /></span></a>
+          )
+        }
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="/" aria-current={home ? "page" : undefined}>Home</a></li>
+            <li><a href="/#writing">Writing</a></li>
+            <li><a href="/#about">About</a></li>
+          </ul>
+        </nav>
+      </header>
+      <hr />
+      <main id="main"><slot /></main>
+      <hr />
+      <footer class="site">
+        <div class="visitors">
+          <img class="bee" src={bee.src} width="47" height="33" alt="A bee flying towards" />
+          <img class="cactus" src={cactus.src} width="103" height="250" alt="a flowering cactus in a pot" />
+        </div>
+        <section>
+          <h2>About the author</h2>
+          <Bio />
+        </section>
+        {
+          email && (
+            <section>
+              <h2>Get in touch</h2>
+              <p>By email:<br /><a href={`mailto:${email}`}>{email}</a></p>
+            </section>
+          )
+        }
+        <p class="copyright">© {new Date().getFullYear()} {name}{!home && <> · <a href="/">All writing</a></>}</p>
+      </footer>
+    </div>
+  </body>
+</html>

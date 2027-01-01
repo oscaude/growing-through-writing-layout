@@ -1,0 +1,18 @@
+---
+// A picture with a caption. Put ordinary Markdown pictures inside it.
+// layout: leave out for the width of the text, or "full", "half", "offset" or "grid".
+interface Props {
+  caption: string;
+  layout?: "full" | "half" | "offset" | "grid";
+  columns?: number; // for a grid, how many across on a wide screen (3 if left out)
+}
+
+const { caption, layout, columns } = Astro.props;
+// Markdown wraps pictures in a paragraph, which the layouts don't want.
+const pictures = (await Astro.slots.render("default")).replace(/<\/?p>/g, "");
+---
+
+<figure class={layout} style={columns && `--columns: ${columns}`}>
+  {layout === "grid" ? <div set:html={pictures} /> : <Fragment set:html={pictures} />}
+  <figcaption>{caption}</figcaption>
+</figure>

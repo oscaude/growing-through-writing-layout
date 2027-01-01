@@ -1,0 +1,18 @@
+---
+import Page from "../layouts/Page.astro";
+import PostList from "../components/PostList.astro";
+import { listedPosts, text } from "../content";
+
+const Intro = await text("intro");
+const About = await text("about");
+---
+
+<Page>
+  <Intro />
+
+  <h2 id="writing">Writing</h2>
+  <PostList posts={await listedPosts()} />
+
+  <h2 id="about">About</h2>
+  <About />
+</Page>
