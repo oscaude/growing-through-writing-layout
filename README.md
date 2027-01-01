@@ -24,6 +24,14 @@ CONTENT=../writing npm run build
 
 Nothing is published from here. The writing repository fetches the `main` branch of this one each time it publishes.
 
+## Preview a draft
+
+Keep the file in `posts/` and add `draft: true` between the `---` lines alongside the title, description and date. Run `CONTENT=../writing npm run dev` to see it labelled **Draft** locally.
+
+The production build skips draft pages, list entries, tags used only by drafts and links in previous/next navigation. Remove `draft: true` or set it to `false` to publish on the next build.
+
+With `unlisted: true`, a post stays off lists but anyone with the link can read it. If both settings are true, the link works only in development.
+
 ## What the two folders agree on
 
 The layout expects a writing folder to contain:

@@ -13,6 +13,7 @@ const posts = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     contents: z.boolean().default(false), // show a table of contents
+    draft: z.boolean().default(false), // preview only in the development server
     unlisted: z.boolean().default(false), // keep the page, but leave it out of every list
   }),
 });

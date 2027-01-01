@@ -1,14 +1,14 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Page from "../../layouts/Page.astro";
 import Figure from "../../components/Figure.astro";
 import Meta from "../../components/Meta.astro";
 import Table from "../../components/Table.astro";
-import { listedPosts, site, slug } from "../../content";
+import { listedPosts, site, slug, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
   const listed = await listedPosts();
-  return (await getCollection("posts")).map((post) => {
+  return (await visiblePosts()).map((post) => {
     const at = listed.findIndex(({ id }) => id === post.id);
     return {
       params: { id: post.id },
