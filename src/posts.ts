@@ -19,7 +19,9 @@ export function tagPages(listed: Post[]) {
   for (const post of listed) {
     for (const [key, name] of new Map(post.data.tags.map((tag) => [slug(tag), tag]))) {
       const page = pages.get(key) ?? { name, posts: [] };
-      pages.set(key, { name, posts: [...page.posts, post] });
+      page.name = name; // the spelling in the last post that uses the tag
+      page.posts.push(post);
+      pages.set(key, page);
     }
   }
   return pages;

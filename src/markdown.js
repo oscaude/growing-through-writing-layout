@@ -2,6 +2,23 @@
 
 const kinds = { note: "Note", tip: "Tip", warning: "Warning" };
 
+/** An HTML element for the code transformers to add. */
+export const element = (tagName, properties = {}, children = []) => ({ type: "element", tagName, properties, children });
+
+// What comes after the language of a code block: its title, the lines to mark and the other options as a list of words.
+function parseMeta(meta) {
+  meta ??= "";
+  const ranges = meta.match(/\{([\d,\s-]+)\}/)?.[1].split(",") ?? [];
+  return {
+    title: meta.match(/title="([^"]*)"/)?.[1],
+    marked: ranges.map((range) => {
+      const [from, to = from] = range.split("-").map(Number);
+      return { from, to };
+    }),
+    words: meta.replace(/title="[^"]*"|\{[^}]*\}/g, "").split(/\s+/),
+  };
+}
+
 const box = (tagName, className, children) => ({
   type: "blockquote",
   data: { hName: tagName, hProperties: { className } },
@@ -13,14 +30,14 @@ function tabs({ children }) {
   const panels = [];
   for (const child of children) {
     if (child.type === "code") {
-      if (!/title="[^"]+"/.test(child.meta ?? "")) throw new Error("Every code block inside :::tabs needs a title.");
+      if (!parseMeta(child.meta).title) throw new Error("Every code block inside :::tabs needs a title.");
       panels.push(box("div", ["panel"], [child]));
     } else if (panels.length) panels.at(-1).children.push(child);
     else throw new Error(":::tabs has to start with a code block.");
   }
   // One wide or full block makes the whole group that width.
   const width = ["wide", "full"].filter((option) =>
-    children.some(({ type, meta }) => type === "code" && words(meta).includes(option)),
+    children.some(({ type, meta }) => type === "code" && parseMeta(meta).words.includes(option)),
   );
   return box("div", ["tabs", ...width], panels);
 }
@@ -79,9 +96,6 @@ export const blocks = {
   },
 };
 
-// The options of a code block as a list of words, without its title and marked lines.
-const words = (meta = "") => meta.replace(/title="[^"]*"|\{[^}]*\}/g, "").split(/\s+/);
-
 const annotation = /\s*(?:\/\/|#|<!--)((?: \[\d+\])+)(?: -->)?\s*$/;
 
 // Where annotation numbers go when a block doesn't say: "right" (the edge of the block) or "inline" (after the code).
@@ -98,31 +112,26 @@ const annotationsGo = "right";
 export const codeOptions = {
   name: "code-options",
   preprocess(code) {
-    this.meta.place = words(this.options.meta?.__raw).find((word) => ["right", "inline"].includes(word)) ?? annotationsGo;
-    this.meta.annotations = code.split("\n").map((text) => text.match(annotation)?.[1].match(/\d+/g));
-    return code.split("\n").map((text) => text.replace(annotation, "")).join("\n");
+    const { title, marked, words } = parseMeta(this.options.meta?.__raw);
+    const lines = code.split("\n");
+    Object.assign(this.meta, { title, marked, words });
+    this.meta.place = words.find((word) => ["right", "inline"].includes(word)) ?? annotationsGo;
+    this.meta.annotations = lines.map((text) => text.match(annotation)?.[1].match(/\d+/g));
+    return lines.map((text) => text.replace(annotation, "")).join("\n");
   },
   line(line, number) {
     const numbers = this.meta.annotations[number - 1];
     if (numbers) {
-      const span = (properties, children = []) => ({ type: "element", tagName: "span", properties, children });
-      const group = span({ class: "annotation" }, numbers.map((n) => span({ "data-number": n })));
+      const group = element("span", { class: "annotation" }, numbers.map((n) => element("span", { "data-number": n })));
       if (this.meta.place === "inline") line.children.push(group);
       else line.children.unshift(group);
     }
-    const marked = this.options.meta?.__raw?.match(/\{([\d,\s-]+)\}/)?.[1].split(",") ?? [];
-    const inside = marked.some((range) => {
-      const [from, to = from] = range.split("-").map(Number);
-      return number >= from && number <= to;
-    });
-    if (inside) this.addClassToHast(line, "marked");
+    if (this.meta.marked.some(({ from, to }) => number >= from && number <= to)) this.addClassToHast(line, "marked");
   },
   root(root) {
-    const meta = this.options.meta?.__raw ?? "";
-    const title = meta.match(/title="([^"]*)"/)?.[1];
-    const options = ["numbers", "wide", "full", "wrap"].filter((option) => words(meta).includes(option));
+    const { title, words } = this.meta;
+    const options = ["numbers", "wide", "full", "wrap"].filter((option) => words.includes(option));
     if (this.meta.annotations.some(Boolean)) options.push("annotated", this.meta.place);
-    const element = (tagName, properties, children) => ({ type: "element", tagName, properties, children });
     root.children = [
       element("figure", { class: ["code", ...options].join(" ") }, [
         ...(title ? [element("figcaption", {}, [{ type: "text", value: title }])] : []),

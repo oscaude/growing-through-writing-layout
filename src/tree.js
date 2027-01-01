@@ -6,6 +6,8 @@
 //
 // Output pasted from the `tree` command works too.
 
+import { element } from "./markdown.js";
+
 const isTree = ({ options }) => options.lang === "tree";
 
 /** Splits each line into its depth, name and comment, and works out which lines to draw beside it. */
@@ -46,12 +48,7 @@ export const fileTree = {
   line(line, number) {
     if (!isTree(this)) return;
     const { branches, name, folder, comment } = this.meta.tree[number - 1];
-    const span = (properties, value) => ({
-      type: "element",
-      tagName: "span",
-      properties,
-      children: [{ type: "text", value }],
-    });
+    const span = (properties, value) => element("span", properties, [{ type: "text", value }]);
     const parts = [
       ...branches.map((text) => span({ class: `branch ${kinds[text[0]]}`, "aria-hidden": "true" }, text)),
       span({ class: folder ? "folder" : "file" }, name),

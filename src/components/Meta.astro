@@ -2,7 +2,11 @@
 // "1 January 2027 · 2 min read"
 import { minutes, type Post } from "../content";
 
-const { post } = Astro.props as { post: Post };
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
 const { date } = post.data;
 const words = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---

@@ -2,7 +2,11 @@
 import type { Post } from "../content";
 import Meta from "./Meta.astro";
 
-const { posts } = Astro.props as { posts: Post[] };
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
 ---
 
 <ul class="posts">
