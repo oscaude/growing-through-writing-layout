@@ -4,6 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Run by hand to make new pictures for the visual tests. They are attached to the run as "visual-snapshots".
+  workflow_dispatch:
+    inputs:
+      update-snapshots:
+        description: Make new pictures instead of comparing with the ones in visual/snapshots/
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,3 +27,31 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  # Screenshots of the sample site, compared with the pictures in visual/snapshots/.
+  # The container is the one the pictures were made in. Keep its version the same as @playwright/test in package.json.
+  visual:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:visual -- ${{ inputs.update-snapshots && '--update-snapshots' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: visual-differences
+          path: |
+            test-results/
+            playwright-report/
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.update-snapshots }}
+        with:
+          name: visual-snapshots
+          path: visual/snapshots/

@@ -9,6 +9,7 @@ You need [Node](https://nodejs.org) 22.23.4 or newer.
 ```sh
 npm install      # once
 npm test         # check post ordering, tag counts and a temporary production build
+npm run test:visual  # compare screenshots of the samples with the ones in visual/snapshots/
 npm run dev      # see the samples at http://localhost:4321, updating as you work
 npm run build    # make the finished site in dist/
 npm run preview  # look at the finished site
@@ -33,6 +34,19 @@ The production build skips draft pages, list entries, tags used only by drafts a
 
 With `unlisted: true`, a post stays off lists but anyone with the link can read it. If both settings are true, the link works only in development.
 
+## Visual tests
+
+`npm run test:visual` builds the samples, opens the home page, a tag page, a post and `/writing/formatting/` at a narrow and a wide width, and compares each with a picture in `visual/snapshots/`. The formatting page is compared one section at a time. When something differs, `test-results/` holds the expected picture, the actual one and the difference.
+
+Type is drawn slightly differently on every operating system, so the pictures are only right for the [Playwright container](https://playwright.dev/docs/docker) on Linux. The **Test** workflow on GitHub runs them there. To run them the same way on your own computer:
+
+```sh
+docker run --rm --ipc=host -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.63.0-noble \
+  sh -c "npm ci && npm run test:visual"
+```
+
+After a change that is meant to alter how a page looks, make new pictures by adding `-- --update-snapshots` to that command, or run the **Test** workflow by hand with "update-snapshots" ticked and download `visual-snapshots` from the run. Look at each changed picture before committing it. The container's version has to match `@playwright/test` in `package.json`, so change both together and make new pictures afterwards.
+
 ## What the two folders agree on
 
 The layout expects a writing folder to contain:
@@ -54,7 +68,8 @@ Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Tabl
 | Type, colour and spacing | `src/styles/global.css` |
 | Code colours and options, kinds of admonition, steps | `src/markdown.js` |
 | Folder diagrams | `src/tree.js` |
-| Reading speed, order of posts | `src/content.ts` |
+| Reading speed | `src/content.ts` |
+| Order of posts, tag pages and their addresses | `src/posts.ts` |
 | What the top of a post can contain | `src/content.config.ts` |
 
 ## Updating Astro
