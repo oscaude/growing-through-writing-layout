@@ -72,6 +72,12 @@ Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Tabl
 | Order of posts, tag pages and their addresses | `src/posts.ts` |
 | What the top of a post can contain | `src/content.config.ts` |
 
+## Someday, maybe
+
+- Refine the visual regression testing workflow.
+- Consolidate the automated tests.
+- Add checks of test quality for tests written with an LLM, such as readability for humans and MC/DC coverage.
+
 ## Updating Astro
 
 `npx @astrojs/upgrade` updates Astro and its add-ons together. Read the upgrade guide it links to when the first number of the version changes.
