@@ -8,6 +8,7 @@ You need [Node](https://nodejs.org) 22.23.4 or newer.
 
 ```sh
 npm install      # once
+npm test         # check post ordering, tag counts and a temporary production build
 npm run dev      # see the samples at http://localhost:4321, updating as you work
 npm run build    # make the finished site in dist/
 npm run preview  # look at the finished site

@@ -1,5 +1,7 @@
 import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 
+import { orderListedPosts } from "./posts";
+
 export type Post = CollectionEntry<"posts">;
 
 /** Posts with a page, including unlisted posts. Drafts only get a page in development. */
@@ -7,10 +9,9 @@ export function visiblePosts() {
   return getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
 }
 
-/** Every listed post, newest first. */
+/** Every listed post, drafts first, then newest first. */
 export async function listedPosts() {
-  const posts = (await visiblePosts()).filter(({ data }) => !data.unlisted);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return orderListedPosts(await visiblePosts());
 }
 
 /** What site.yaml says. */
@@ -31,7 +32,3 @@ export function minutes({ body = "" }: Post) {
   const words = text.match(/[\p{L}\p{N}][\p{L}\p{N}’',.-]*/gu) ?? [];
   return Math.max(1, Math.round(words.length / 230));
 }
-
-/** "Slow reading" becomes "slow-reading", for the address of a tag page. */
-export const slug = (tag: string) =>
-  tag.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-");

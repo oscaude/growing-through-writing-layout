@@ -1,28 +1,34 @@
 ---
 import { render } from "astro:content";
+import { slug, tagPages } from "../../posts";
 import Page from "../../layouts/Page.astro";
 import Figure from "../../components/Figure.astro";
 import Meta from "../../components/Meta.astro";
 import Table from "../../components/Table.astro";
-import { listedPosts, site, slug, visiblePosts } from "../../content";
+import { listedPosts, site, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
   const listed = await listedPosts();
+  const pages = tagPages(listed);
+
   return (await visiblePosts()).map((post) => {
     const at = listed.findIndex(({ id }) => id === post.id);
+    const tags = post.data.tags.map((name) => {
+      const key = slug(name);
+      const count = pages.get(key)?.posts.length ?? 0;
+      return { name, count, href: count ? `/tags/${key}/` : "/#writing" };
+    });
     return {
       params: { id: post.id },
-      props: { post, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
+      props: { post, tags, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
     };
   });
 }
 
-const { post, previous, next } = Astro.props;
-const { title, description, tags, contents } = post.data;
+const { post, tags, previous, next } = Astro.props;
+const { title, description, contents } = post.data;
 const { author } = await site();
 const { Content, headings } = await render(post);
-// Unlisted posts have no tag pages of their own, so their tags go to the full list.
-const tagged = new Set((await listedPosts()).flatMap((p) => p.data.tags.map(slug)));
 ---
 
 <Page title={title} description={description}>
@@ -31,7 +37,9 @@ const tagged = new Set((await listedPosts()).flatMap((p) => p.data.tags.map(slug
   {
     tags.length > 0 && (
       <p class="tags">
-        Tags: {tags.map((tag, i) => <>{i > 0 && ", "}<a href={tagged.has(slug(tag)) ? `/tags/${slug(tag)}/` : "/#writing"}>{tag}</a></>)}
+        Tags: {tags.map(({ name, count, href }, i) => (
+          <>{i > 0 && ", "}<a href={href}>{name}</a>&nbsp;({count})</>
+        ))}
       </p>
     )
   }
