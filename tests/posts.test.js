@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { orderListedPosts, tagPages } from "../src/posts.ts";
+import { orderListedPosts, slug, tagPages } from "../src/posts.ts";
 
 // How many posts each tag page lists.
 function countTags(listed) {
@@ -54,3 +54,14 @@ for (const draft of [true, false]) {
     assert.deepEqual(orderListedPosts([older, newer]), [newer, older]);
   });
 }
+
+test("punctuation at the ends of a tag stays out of its address", () => {
+  assert.equal(slug("Reading!"), "reading");
+  assert.equal(slug(" (slow) reading "), "slow-reading");
+  assert.equal(slug("!!!"), "");
+});
+
+test("different tags that would share a page stop the build", () => {
+  const posts = [post("one", "2026-01-01", { tags: ["C++"] }), post("two", "2026-02-01", { tags: ["C#"] })];
+  assert.throws(() => tagPages(posts), /"C\+\+" \(in one\) and "C#" \(in two\) would share the page \/tags\/c\//);
+});

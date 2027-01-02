@@ -11,7 +11,7 @@ import { element } from "./markdown.js";
 const isTree = ({ options }) => options.lang === "tree";
 
 /** Splits each line into its depth, name and comment, and works out which lines to draw beside it. */
-function parse(code) {
+export function parse(code) {
   const open = []; // how far each folder we are inside is indented
   const rows = code.split("\n").map((text) => {
     const [, lead, rest] = text.match(/^([\s│├└─]*)(.*)$/);
@@ -22,16 +22,19 @@ function parse(code) {
     return { depth: open.length - 1, name: name.trimEnd(), comment };
   });
 
+  // Blank lines belong to whatever comes after them.
+  const after = (row) => rows.slice(row + 1).find(({ name }) => name);
   // Is there another item at this level, before the folder that holds it ends?
-  const continues = (row, level) => rows.slice(row + 1).find(({ depth }) => depth <= level)?.depth === level;
+  const continues = (row, level) => rows.slice(row + 1).find(({ name, depth }) => name && depth <= level)?.depth === level;
   const column = Math.max(0, ...rows.filter(({ comment }) => comment).map(({ depth, name }) => depth * 4 + name.length)) + 2;
 
   return rows.map(({ depth, name, comment }, row) => {
-    const branches = Array.from({ length: depth }, (_, i) => {
-      if (i + 1 === depth) return continues(row, depth) ? "├── " : "└── ";
+    // A blank line only carries the lines that run past it.
+    const branches = Array.from({ length: name ? depth : (after(row)?.depth ?? 0) }, (_, i) => {
+      if (name && i + 1 === depth) return continues(row, depth) ? "├── " : "└── ";
       return continues(row, i + 1) ? "│   " : "    ";
     });
-    const folder = name.endsWith("/") || rows[row + 1]?.depth > depth;
+    const folder = name.endsWith("/") || after(row)?.depth > depth;
     return { branches, name, folder, comment: comment && " ".repeat(column - depth * 4 - name.length) + comment };
   });
 }
@@ -51,7 +54,7 @@ export const fileTree = {
     const span = (properties, value) => element("span", properties, [{ type: "text", value }]);
     const parts = [
       ...branches.map((text) => span({ class: `branch ${kinds[text[0]]}`, "aria-hidden": "true" }, text)),
-      span({ class: folder ? "folder" : "file" }, name),
+      ...(name ? [span({ class: folder ? "folder" : "file" }, name)] : []),
       ...(comment ? [span({ class: "comment" }, comment)] : []),
     ];
     const at = line.children.findIndex(({ properties }) => properties.class !== "annotation");
