@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import test from "node:test";
 import { dev } from "astro";
-import { setupWriting } from "./fixtures.js";
+import { setupWriting, tagCount } from "./fixtures.js";
 
 test("development counts drafts and omits unlisted posts from tag pages", async (t) => {
   const root = await setupWriting(t);
@@ -23,5 +23,5 @@ test("development counts drafts and omits unlisted posts from tag pages", async 
   assert.match(tag, /href="\/writing\/test-draft\/"/);
   assert.doesNotMatch(tag, /test-unlisted/);
   const published = await page("writing/test-published");
-  assert.match(published, /shared-test<\/a>(?:&nbsp;|\s)*\(2\)/);
+  assert.match(published, tagCount(2));
 });

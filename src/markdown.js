@@ -141,6 +141,46 @@ export const codeOptions = {
   },
 };
 
+// Going up from a cell: is it inside a <Table> component?
+const inTable = (node, ctx) => {
+  for (let parent = ctx.parent(node); parent; parent = ctx.parent(parent)) {
+    if (parent.type === "mdxJsxFlowElement" && parent.name === "Table") return true;
+  }
+  return false;
+};
+
+/**
+ * Says what the heading cells of a table are headings for, which Markdown can't.
+ * The cells of the top row head their columns. Inside <Table>, the first cell of every other row heads its row.
+ */
+export const tableHeadings = {
+  name: "table-headings",
+  element: {
+    filter: ["th", "td"],
+    visit(cell, ctx) {
+      if (cell.tagName === "th") return ctx.setProperty(cell, "scope", "col");
+      const first = ctx.parent(cell)?.children.findIndex(({ type }) => type === "element");
+      if (first !== ctx.indexOf(cell) || !inTable(cell, ctx)) return;
+      return { ...cell, tagName: "th", properties: { ...cell.properties, scope: "row" } };
+    },
+  },
+};
+
+// How wide a picture is shown, so that a browser can pick a file of the right size before it has the styles.
+// Nothing is wider than the text unless <Figure> says so, and the text is never wider than 40rem.
+export const pictureSizes = { text: "(min-width: 42em) 40rem, 100vw", full: "100vw", half: "(min-width: 50em) 50vw, 100vw", offset: "(min-width: 50em) 40rem, 75vw" };
+
+/** Gives every picture in a post the sizes of one that is as wide as the text. */
+export const pictures = {
+  name: "picture-sizes",
+  element: {
+    filter: ["img"],
+    visit(img, ctx) {
+      if (!img.properties?.sizes) ctx.setProperty(img, "sizes", pictureSizes.text);
+    },
+  },
+};
+
 // The colours browsers use when you view the source of a page.
 const colour = (foreground, ...scope) => ({ scope, settings: { foreground } });
 export const codeTheme = {

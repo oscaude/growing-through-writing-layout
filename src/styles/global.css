@@ -7,7 +7,7 @@
 @font-face { font-family: "STIX Two Text"; font-weight: 400 700; font-style: italic; font-display: swap; src: url(../assets/fonts/stix-two-text-italic.woff2) format("woff2"); }
 
 body { margin: 0; background: #fff; color: #111; }
-.page { --edge: 1.25rem; font: 1.1875rem/1.6 "STIX Two Text", "Times New Roman", Times, serif; padding: 1.1em 0 4em; overflow-wrap: break-word; }
+.page { --edge: 1.25rem; --h: 160px; --rise: calc(var(--h) * .87 + 1.5em); font: 1.1875rem/1.6 "STIX Two Text", "Times New Roman", Times, serif; padding: 1.1em 0 4em; overflow-wrap: break-word; }
 
 /* Everything starts at the left edge; only the rules run the full width of the window. */
 .page > :not(hr) { margin-left: var(--edge); margin-right: var(--edge); }
@@ -99,7 +99,7 @@ figcaption { font-size: .85em; line-height: 1.45; margin-top: .7em; max-width: 3
 .table > figcaption { margin-top: 0; margin-bottom: .7em; font-size: 1em; font-weight: 700; }
 .table > .source { font-weight: 400; font-size: .85em; margin: .7em var(--edge) 0; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 46rem; font-size: .9em; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.wider { width: max-content; min-width: 100%; }
+.wider table { width: max-content; min-width: 100%; }
 .wider td, .wider thead th { padding-left: .8em; padding-right: .8em; }
 .wider th:first-child { padding-left: var(--edge); border-right: 1px solid #bbb; }
 .wider td:last-child, .wider th:last-child { padding-right: var(--edge); }
@@ -110,7 +110,7 @@ th:first-child { position: sticky; left: 0; background: #fff; padding-left: var(
 th:last-child, td:last-child { padding-right: var(--edge); }
 /* The words stop where the sidenotes stop. Padding fills the rest of the last column, so the lines still reach the edge. */
 .scroll { overflow-x: auto; container-type: inline-size; }
-table:not(.wider) :is(th, td):last-child { padding-right: max(var(--edge), 100cqw - var(--edge) - 49.7em); }
+:not(.wider) > .scroll > table :is(th, td):last-child, main > table :is(th, td):last-child { padding-right: max(var(--edge), 100cqw - var(--edge) - 49.7em); }
 .r { text-align: right; white-space: nowrap; }
 
 /* Plain Markdown pictures and tables, without a caption, stay inside the text column. */
@@ -220,9 +220,9 @@ main > .large::before { --dot: 6px; top: .28em; bottom: auto; width: calc(var(--
   .ref:hover + .note, .ref:focus + .note { background: #ffff99; box-shadow: 0 0 0 .3em #ffff99; }
 }
 /* Footer. The pot stands across the line, so the cactus hangs from the top of the footer.
-   --h is its height and .87 of it sits above the line. */
-.site { --h: 160px; position: relative; display: grid; gap: 1.6em 2.8em; font-size: .9em; line-height: 1.5; }
-main + hr { clear: both; margin-top: calc(140px + 1.5em); }
+   --h is its height and .87 of it sits above the line. --rise is the room that leaves for it under the writing. */
+.site { position: relative; display: grid; gap: 1.6em 2.8em; font-size: .9em; line-height: 1.5; }
+main + hr { clear: both; margin-top: var(--rise); }
 .visitors { position: absolute; right: calc(-1 * var(--edge)); top: calc(var(--h) * -.87 - 1.667em); pointer-events: none; }
 /* The filter fades to 70% by mixing in white. Opacity would let the footer line show through the pot. */
 .visitors img { display: block; width: auto; filter: contrast(.54) brightness(1.3); }
@@ -239,12 +239,12 @@ main + hr { clear: both; margin-top: calc(140px + 1.5em); }
 }
 /* Margin notes need that space until the window is wider still. */
 @media (min-width: 64em) and (max-width: 79.99em) {
-  main:has(> :nth-last-child(-n+2) .note) + hr { margin-top: calc(140px + 1.5em); }
+  main:has(> :nth-last-child(-n+2) .note) + hr { margin-top: var(--rise); }
 }
 @media (min-width: 80em) {
-  .site { --h: 250px; font-size: .85em; padding: .8em 0 0; }
+  .page { --h: 250px; }
+  .site { font-size: .85em; padding: .8em 0 0; }
   .visitors { top: calc(var(--h) * -.87 - 1.765em); }
-  main:has(> :is(figure, .pair):nth-last-child(-n+2)) + hr { margin-top: calc(218px + 1.5em); }
 }
 /* end footer */
 @media print {
