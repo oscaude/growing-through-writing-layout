@@ -20,7 +20,7 @@ test("production excludes drafts and omits unlisted posts from tag pages", async
     assert.match(html, /test-published/);
     assert.doesNotMatch(html, /test-draft|test-unlisted/);
   }
-  const published = await page("writing/test-published");
+  const published = await page("writing/2030/01/test-published");
   assert.doesNotMatch(published, /test-draft/);
   assert.match(published, tagCount(1));
 });

@@ -17,7 +17,7 @@ const options = (page) => ({ fullPage: true, mask: [page.locator(".copyright")] 
 for (const [name, path] of [
   ["home", "/"],
   ["tag", "/tags/drafts/"],
-  ["post", "/writing/keep-the-bad-first-draft/"],
+  ["post", "/writing/2026/12/keep-the-bad-first-draft/"],
 ]) {
   test(name, async ({ page }) => {
     await open(page, path);
