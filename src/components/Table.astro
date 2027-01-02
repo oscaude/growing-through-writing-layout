@@ -8,15 +8,11 @@ interface Props {
 }
 
 const { caption, source, wider } = Astro.props;
-// Markdown can't mark the first cell of a row as its heading, so that happens here.
-const table = (await Astro.slots.render("default"))
-  .replace(/<th(?=[\s>])/g, '<th scope="col"')
-  .replace(/(<tr>\s*)<td([^>]*)>(.*?)<\/td>/gs, '$1<th scope="row"$2>$3</th>')
-  .replace("<table>", wider ? '<table class="wider">' : "<table>");
+// The first cell of each row becomes its heading in src/markdown.js.
 ---
 
-<figure class="table full">
+<figure class:list={["table full", { wider }]}>
   <figcaption>{caption}</figcaption>
-  <div class="scroll" role="region" aria-label={caption} tabindex="0" set:html={table} />
+  <div class="scroll" role="region" aria-label={caption} tabindex="0"><slot /></div>
   {source && <p class="source">{source}</p>}
 </figure>

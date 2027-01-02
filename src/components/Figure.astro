@@ -1,4 +1,6 @@
 ---
+import { pictureSizes } from "../markdown.js";
+
 // A picture with a caption. Put ordinary Markdown pictures inside it.
 // layout: leave out for the width of the text, or "full", "half", "offset" or "grid".
 interface Props {
@@ -9,7 +11,9 @@ interface Props {
 
 const { caption, layout, columns } = Astro.props;
 // Markdown wraps pictures in a paragraph, which the layouts don't want.
-const pictures = (await Astro.slots.render("default")).replace(/<\/?p>/g, "");
+// Each layout shows its pictures at a different width, and a grid shares the window between its columns.
+const sizes = layout === "grid" ? `(min-width: 50em) ${Math.ceil(100 / (columns ?? 3))}vw, 50vw` : pictureSizes[layout ?? "text"];
+const pictures = (await Astro.slots.render("default")).replace(/<\/?p>/g, "").replace(/ sizes="[^"]*"/g, ` sizes="${sizes}"`);
 ---
 
 <figure class={layout} style={columns && `--columns: ${columns}`}>

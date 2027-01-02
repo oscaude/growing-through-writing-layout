@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { build } from "astro";
-import { setupWriting } from "./fixtures.js";
+import { setupWriting, tagCount } from "./fixtures.js";
 
 test("production excludes drafts and omits unlisted posts from tag pages", async (t) => {
   const root = await setupWriting(t);
@@ -22,5 +22,5 @@ test("production excludes drafts and omits unlisted posts from tag pages", async
   }
   const published = await page("writing/test-published");
   assert.doesNotMatch(published, /test-draft/);
-  assert.match(published, /shared-test<\/a>(?:&nbsp;|\s)*\(1\)/);
+  assert.match(published, tagCount(1));
 });

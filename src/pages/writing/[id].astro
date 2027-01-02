@@ -1,18 +1,22 @@
 ---
 import { render } from "astro:content";
-import { slug, tagPages } from "../../posts";
+import { orderListedPosts, slug, tagPages } from "../../posts";
 import Page from "../../layouts/Page.astro";
 import Figure from "../../components/Figure.astro";
 import Meta from "../../components/Meta.astro";
 import Table from "../../components/Table.astro";
-import { listedPosts, site, visiblePosts } from "../../content";
+import { site, visiblePosts } from "../../content";
 
 export async function getStaticPaths() {
-  const listed = await listedPosts();
+  const visible = await visiblePosts();
+  const listed = orderListedPosts(visible);
   const pages = tagPages(listed);
+  const places = new Map(listed.map(({ id }, at) => [id, at]));
 
-  return (await visiblePosts()).map((post) => {
-    const at = listed.findIndex(({ id }) => id === post.id);
+  return visible.map((post) => {
+    // Unlisted posts have no place in the list, so nothing comes before or after them.
+    const at = places.get(post.id);
+    const [next, previous] = at === undefined ? [] : [listed[at - 1], listed[at + 1]];
     const tags = post.data.tags.map((name) => {
       const key = slug(name);
       const count = pages.get(key)?.posts.length ?? 0;
@@ -20,7 +24,7 @@ export async function getStaticPaths() {
     });
     return {
       params: { id: post.id },
-      props: { post, tags, previous: at < 0 ? undefined : listed[at + 1], next: listed[at - 1] },
+      props: { post, tags, previous, next },
     };
   });
 }

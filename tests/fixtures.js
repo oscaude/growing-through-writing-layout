@@ -1,21 +1,29 @@
 import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+const posts = [
+  { id: "test-published", tags: "[shared-test]" },
+  { id: "test-draft", draft: true, tags: "[shared-test, draft-only]" },
+  { id: "test-unlisted", unlisted: true, tags: "[shared-test]" },
+];
+
+/** Matches the shared-test tag on a post page when it shows this count. */
+export const tagCount = (count) => new RegExp(String.raw`shared-test</a>(?:&nbsp;|\s)*\(${count}\)`);
+
 // Each test file runs in its own Node process so Astro starts in the right mode.
 export async function setupWriting(t) {
   const root = await mkdtemp(join(process.cwd(), "writing-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const content = join(root, "content");
   await cp("sample", content, { recursive: true });
-  for (const id of ["test-published", "test-draft", "test-unlisted"]) {
-    const draft = id === "test-draft";
+  for (const { id, draft = false, unlisted = false, tags } of posts) {
     await writeFile(join(content, "posts", id + ".md"), `---
 title: ${id}
 description: Test post
 date: 2030-01-01
 draft: ${draft}
-unlisted: ${id === "test-unlisted"}
-tags: ${draft ? "[shared-test, draft-only]" : "[shared-test]"}
+unlisted: ${unlisted}
+tags: ${tags}
 ---
 Test post
 `);
