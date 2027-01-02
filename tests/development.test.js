@@ -19,9 +19,9 @@ test("development counts drafts and omits unlisted posts from tag pages", async 
   }
 
   const tag = await page("tags/shared-test");
-  assert.match(tag, /href="\/writing\/test-published\/"/);
+  assert.match(tag, /href="\/writing\/2030\/01\/test-published\/"/);
   assert.match(tag, /href="\/writing\/test-draft\/"/);
   assert.doesNotMatch(tag, /test-unlisted/);
-  const published = await page("writing/test-published");
+  const published = await page("writing/2030/01/test-published");
   assert.match(published, tagCount(2));
 });

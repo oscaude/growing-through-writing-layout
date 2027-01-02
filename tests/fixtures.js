@@ -1,8 +1,9 @@
-import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
+// One post sits in folders, as posts/2030/01/test-published.md, and the others directly in posts/.
 const posts = [
-  { id: "test-published", tags: "[shared-test]" },
+  { id: "2030/01/test-published", tags: "[shared-test]" },
   { id: "test-draft", draft: true, tags: "[shared-test, draft-only]" },
   { id: "test-unlisted", unlisted: true, tags: "[shared-test]" },
 ];
@@ -17,7 +18,9 @@ export async function setupWriting(t) {
   const content = join(root, "content");
   await cp("sample", content, { recursive: true });
   for (const { id, draft = false, unlisted = false, tags } of posts) {
-    await writeFile(join(content, "posts", id + ".md"), `---
+    const file = join(content, "posts", id + ".md");
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, `---
 title: ${id}
 description: Test post
 date: 2030-01-01

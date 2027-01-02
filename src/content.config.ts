@@ -10,10 +10,13 @@ const date = z.preprocess((value) => (typeof value === "string" ? new Date(value
 // Every tag has a page, so it needs at least one letter or number for the address.
 const tag = z.string().refine((name) => slug(name) !== "", "A tag needs at least one letter or number.");
 
+// Posts can sit in folders inside posts/, and the folders become part of the address:
+// posts/2027/01/hello.md is read at /writing/2027/01/hello/.
+//
 // What goes between the --- lines at the top of each post.
 // A missing title or a mistyped date stops the build and says which post it is in.
 const posts = defineCollection({
-  loader: glob({ base: `${folder}/posts`, pattern: "*.{md,mdx}" }),
+  loader: glob({ base: `${folder}/posts`, pattern: "**/*.{md,mdx}" }),
   schema: z.strictObject({
     title: z.string(),
     description: z.string(),

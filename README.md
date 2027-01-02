@@ -28,7 +28,7 @@ Nothing is published from here. The writing repository fetches the `main` branch
 
 ## Preview a draft
 
-Keep the file in `posts/` and add `draft: true` between the `---` lines alongside the title, description and date. Run `CONTENT=../writing npm run dev` to see it labelled **Draft** locally.
+Keep the file where it is in `posts/` and add `draft: true` between the `---` lines alongside the title, description and date. Run `CONTENT=../writing npm run dev` to see it labelled **Draft** locally.
 
 The production build skips draft pages, list entries, tags used only by drafts and links in previous/next navigation. Remove `draft: true` or set it to `false` to publish on the next build.
 
@@ -53,7 +53,9 @@ The layout expects a writing folder to contain:
 
 - `site.yaml`, with `author`, `description` and, if wanted, `email`
 - `intro.md`, `about.md` and `bio.md`
-- `posts/`, with one `.md` or `.mdx` file for each post
+- `posts/`, with one `.md` or `.mdx` file for each post, directly inside it or in folders of any depth
+
+A post's address follows its place in `posts/`. `posts/hello.md` is read at `/writing/hello/` and `posts/2027/01/hello.md` at `/writing/2027/01/hello/`. The folders are only for keeping things in order: the date shown on a post still comes from its `date`, and moving a file changes its address, so links to the old one stop working.
 
 Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Table>` components, the `note`, `pair` and `large` classes, and the code options, tabs, admonitions and steps in `src/markdown.js`. Renaming or removing any of these breaks posts that already use them. Adding new ones is safe.
 
@@ -63,7 +65,7 @@ Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Tabl
 | --- | --- |
 | Menu, footer and blog name | `src/layouts/Page.astro` |
 | Home page | `src/pages/index.astro` |
-| Layout of a post | `src/pages/writing/[id].astro` |
+| Layout of a post | `src/pages/writing/[...id].astro` |
 | Tag pages | `src/pages/tags/[tag].astro` |
 | Type, colour and spacing | `src/styles/global.css` |
 | Code colours and options, kinds of admonition, steps | `src/markdown.js` |
