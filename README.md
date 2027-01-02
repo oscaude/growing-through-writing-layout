@@ -77,6 +77,10 @@ Posts rely on the settings in `src/content.config.ts`, the `<Figure>` and `<Tabl
 - Refine the visual regression testing workflow.
 - Consolidate the automated tests.
 - Add checks of test quality for tests written with an LLM, such as readability for humans and MC/DC coverage.
+- What about post series?
+- More stuff inspired by https://simonwillison.net/ - like smaller things or other types of content like links and quotes
+- Find broken links in public posts
+- ???
 
 ## Updating Astro
 
