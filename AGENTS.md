@@ -5,6 +5,7 @@
 - Prefer semantic HTML, native CSS and progressive enhancement. Keep client-side JavaScript small and preserve readability across screen sizes.
 - Use the bundled samples by default. Preserve the external writing folder contract described in README.md, including frontmatter, components and Markdown extensions.
 - Run `npm run build` after changes. For layout or styling changes, run `npm run dev` and check `/writing/formatting/` at narrow and wide widths, especially tables, images and code blocks.
+- `npm run test:visual` compares screenshots of the samples with `visual/snapshots/`. The pictures only match in the Playwright container described in README.md. Update them only for an intended change in appearance, and look at each changed picture first.
 
 ## Modern Web Guidance
 
